@@ -1,0 +1,32 @@
+<%- include("partials/header", { title: "Student Feedback Questions" }) %>
+<section id="content" class="wide">
+  <h1 class="SubHead">Feedback Questions</h1>
+  <div class="summary">
+    <span>Roll No: <strong><%= feedback.roll %></strong></span>
+    <span>Faculty: <strong><%= feedback.facultyName %></strong></span>
+    <span>Subject: <strong><%= feedback.subject %></strong></span>
+  </div>
+
+  <form method="post" action="/feedback/submit">
+    <% for (let i = 1; i <= 10; i++) { %>
+      <fieldset class="question">
+        <legend><%= i %>. <%= questions["q" + i] %></legend>
+        <div class="ratings">
+          <% ratingLabels.forEach((label, index) => { %>
+            <label>
+              <input type="radio" required value="<%= index + 1 %>" name="q<%= i %>">
+              <%= label %>
+            </label>
+          <% }) %>
+        </div>
+      </fieldset>
+    <% } %>
+
+    <textarea name="comment" required placeholder="Enter Comments"></textarea>
+    <div class="actions">
+      <a href="/feedback" class="button small">Back</a>
+      <button type="submit" onclick="return confirm('Are you sure?')">Submit</button>
+    </div>
+  </form>
+</section>
+<%- include("partials/footer") %>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="appHeader compact">
+    <div>
+      <p class="eyebrow">Admin Panel</p>
+      <h1>Dashboard</h1>
+      <p class="headerText">Manage faculty, view reports, and keep account access updated.</p>
+    </div>
+  </header>
+  <br><br>
+
+  <main class="wide">
+    <nav class="tabs">
+      <button class="active" data-tab="facultyBox">Faculty</button>
+      <button data-tab="reportBox">Reports</button>
+      <button data-tab="passwordBox">Password</button>
+      <button id="logoutBtn" class="danger">Logout</button>
+    </nav>
+
+    <section id="facultyBox" class="box tabBox">
+      <div class="sectionHead">
+        <div>
+          <p class="eyebrow dark">Faculty</p>
+          <h2>Add Faculty</h2>
+        </div>
+      </div>
+      <form id="facultyForm" class="gridForm">
+        <input name="name" placeholder="Faculty name" required>
+        <input name="subject1" placeholder="Subject 1" required>
+        <input name="subject2" placeholder="Subject 2" required>
+        <button type="submit">Add</button>
+      </form>
+
+      <h2 class="tableTitle">Faculty List</h2>
+      <div class="tableWrap">
+        <table id="facultyTable"></table>
+      </div>
+    </section>
+
+    <section id="reportBox" class="box tabBox hidden">
+      <div class="sectionHead">
+        <div>
+          <p class="eyebrow dark">Reports</p>
+          <h2>Feedback Report</h2>
+        </div>
+      </div>
+      <form id="reportForm" class="gridForm reportGrid">
+        <select name="facultyId" id="reportFaculty" required></select>
+        <select name="subject" id="reportSubject" required></select>
+        <button type="submit">Show Report</button>
+      </form>
+      <div id="reportResult" class="reportResult"></div>
+    </section>
+
+    <section id="passwordBox" class="box tabBox hidden smallPanel">
+      <div class="sectionHead">
+        <div>
+          <p class="eyebrow dark">Security</p>
+          <h2>Change Password</h2>
+        </div>
+      </div>
+      <form id="passwordForm">
+        <label>Old Password</label>
+        <input name="oldPassword" type="password" required placeholder="Current password">
+        <label>New Password</label>
+        <input name="newPassword" type="password" required placeholder="New password">
+        <button type="submit">Change Password</button>
+      </form>
+    </section>
+
+    <p id="message"></p>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

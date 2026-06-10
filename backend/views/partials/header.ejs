@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title || "Student Feedback System" %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header id="topHeader">
+    TEACHER STUDENT FEEDBACK<br>
+    <span class="tag">SQL SERVER + JAVASCRIPT VERSION</span>
+  </header>
+  <main>
+    <% if (success && success.length) { %>
+      <div class="notice success"><%= success[0] %></div>
+    <% } %>
+    <% if (error && error.length) { %>
+      <div class="notice error"><%= error[0] %></div>
+    <% } %>

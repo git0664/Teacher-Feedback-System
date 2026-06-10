@@ -1,0 +1,11 @@
+<%- include("partials/header", { title: "Home" }) %>
+<section id="content">
+  <h1 class="SubHead">Welcome Admin <%= admin.name %></h1>
+  <nav class="button-grid">
+    <a href="/reports" class="button">Feedback</a>
+    <a href="/faculty" class="button">Manage Faculty</a>
+    <a href="/change-password" class="button">Change Password</a>
+    <a href="/logout" class="button">Logout</a>
+  </nav>
+</section>
+<%- include("partials/footer") %>

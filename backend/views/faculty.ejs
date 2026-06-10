@@ -1,0 +1,48 @@
+<%- include("partials/header", { title: "Manage Faculty" }) %>
+<section id="content" class="wide">
+  <h1 class="SubHead">Add Faculty</h1>
+  <form method="post" action="/faculty" class="form-grid">
+    <label for="name">Faculty</label>
+    <input id="name" type="text" name="name" required placeholder="Enter Faculty Name">
+
+    <label for="subject1">Subject I</label>
+    <input id="subject1" type="text" name="subject1" required placeholder="Enter Subject">
+
+    <label for="subject2">Subject II</label>
+    <input id="subject2" type="text" name="subject2" required placeholder="Enter Subject">
+
+    <div class="actions">
+      <button type="submit">Add Faculty</button>
+      <a href="/home" class="button small">Back</a>
+    </div>
+  </form>
+
+  <h2 class="SubHead">Manage Faculty</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Sr. No.</th>
+        <th>Name</th>
+        <th>Subject I</th>
+        <th>Subject II</th>
+        <th>Delete</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% faculty.forEach((item, index) => { %>
+        <tr>
+          <td><%= index + 1 %></td>
+          <td><%= item.name %></td>
+          <td><%= item.subject1 %></td>
+          <td><%= item.subject2 %></td>
+          <td>
+            <form method="post" action="/faculty/<%= item.id %>/delete" onsubmit="return confirm('Are you sure?')" class="inline-form">
+              <button class="delete-button" type="submit">[x]</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
+<%- include("partials/footer") %>

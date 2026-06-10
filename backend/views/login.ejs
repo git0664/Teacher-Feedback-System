@@ -1,0 +1,17 @@
+<%- include("partials/header", { title: "Admin Login" }) %>
+<section id="content">
+  <h1 class="SubHead">Admin Login</h1>
+  <form method="post" action="/login" class="form-grid">
+    <label for="aid">Admin ID</label>
+    <input id="aid" type="text" name="aid" required>
+
+    <label for="password">Password</label>
+    <input id="password" type="password" name="password" required>
+
+    <div class="actions">
+      <button type="submit">Login</button>
+    </div>
+  </form>
+  <p class="student-link">Student Feedback <a href="/feedback" class="link">Click Here</a></p>
+</section>
+<%- include("partials/footer") %>

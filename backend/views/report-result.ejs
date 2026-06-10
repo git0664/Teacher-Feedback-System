@@ -1,0 +1,29 @@
+<%- include("partials/header", { title: "Feedback Result" }) %>
+<section id="content" class="wide">
+  <h1 class="SubHead">Student Feedback</h1>
+  <table>
+    <tbody>
+      <tr><th>Faculty Name</th><td><%= faculty.name %></td></tr>
+      <tr><th>Subject</th><td><%= subject %></td></tr>
+      <% for (let i = 1; i <= 10; i++) { %>
+        <tr><th><%= i %>. <%= questions["q" + i] %></th><td><%= totals["q" + i] %></td></tr>
+      <% } %>
+      <tr><th>Total Students</th><td><%= totals.studentCount %></td></tr>
+      <tr><th>Total</th><td><%= totals.total %></td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="SubHead">Comments</h2>
+  <% if (!comments.length) { %>
+    <p>No comments yet.</p>
+  <% } %>
+  <% comments.forEach((item) => { %>
+    <p class="comment">Roll <%= item.roll %>: <%= item.comment %></p>
+  <% }) %>
+
+  <div class="actions">
+    <button type="button" onclick="window.print()">Print</button>
+    <a href="/reports" class="button small">Back</a>
+  </div>
+</section>
+<%- include("partials/footer") %>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Feedback System</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="appHeader">
+    <div>
+      
+      <h1 class="eyebrow">Student Feedback System</h1>
+      
+    </div>
+  </header>
+  <br>
+  <br>
+  <br>
+  <br>
+
+  <main class="loginLayout">
+    <section class="heroPanel">
+      <h2>Welcome</h2>
+      <p>Admins can manage faculty, review feedback reports, and update passwords. Students can submit feedback without logging in.</p>
+      <a class="button secondary" href="/feedback.html">Open Student Feedback</a>
+    </section>
+
+    <section class="box loginCard">
+      <h2>Admin Login</h2>
+      <form id="loginForm">
+        <label>Admin ID</label>
+        <input name="aid" required placeholder="Enter admin id">
+
+        <label>Password</label>
+        <input name="password" type="password" required placeholder="Enter password">
+
+        <button type="submit">Login</button>
+      </form>
+      <p id="message"></p>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

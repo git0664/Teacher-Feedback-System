@@ -1,0 +1,25 @@
+<%- include("partials/header", { title: "Student Feedback Step III" }) %>
+<section id="content">
+  <h1 class="SubHead">Step III</h1>
+  <form method="post" action="/feedback/questions" class="form-grid">
+    <label>Roll No</label>
+    <input type="text" value="<%= feedback.roll %>" disabled>
+
+    <label>Faculty</label>
+    <input type="text" value="<%= feedback.facultyName %>" disabled>
+
+    <label for="subject">Subject</label>
+    <select id="subject" name="subject" required>
+      <option value="" disabled selected>Select Subject</option>
+      <% subjects.forEach((subject) => { %>
+        <option value="<%= subject %>"><%= subject %></option>
+      <% }) %>
+    </select>
+
+    <div class="actions">
+      <a href="/feedback" class="button small">Back</a>
+      <button type="submit">Next</button>
+    </div>
+  </form>
+</section>
+<%- include("partials/footer") %>

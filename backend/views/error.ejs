@@ -1,0 +1,10 @@
+<%- include("partials/header", { title: "Error" }) %>
+<section id="content">
+  <h1 class="SubHead">Error</h1>
+  <p><%= message %></p>
+  <% if (detail) { %>
+    <pre><%= detail %></pre>
+  <% } %>
+  <a class="button small" href="/">Home</a>
+</section>
+<%- include("partials/footer") %>

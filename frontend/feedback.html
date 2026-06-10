@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Feedback</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="appHeader compact">
+    <div>
+      <p class="eyebrow">Student Form</p>
+      <h1>Submit Feedback</h1>
+      <p class="headerText">Choose your roll number, faculty, subject, then rate all questions.</p>
+    </div>
+  </header>
+   <br>
+   <br>
+  <main class="feedbackLayout">
+    <section class="box feedbackCard">
+      <form id="feedbackForm">
+        <div class="formIntro">
+          <h2>Feedback Details</h2>
+          <a class="textLink" href="/">Back to Login</a>
+        </div>
+
+        <div class="threeColumns">
+          <div>
+            <label>Roll No</label>
+            <select name="roll" id="roll" required></select>
+          </div>
+          <div>
+            <label>Faculty</label>
+            <select name="facultyId" id="feedbackFaculty" required></select>
+          </div>
+          <div>
+            <label>Subject</label>
+            <select name="subject" id="feedbackSubject" required></select>
+          </div>
+        </div>
+
+        <div id="questions" class="questionsBox"></div>
+
+        <label>Comment</label>
+        <textarea name="comment" required placeholder="Write your comment here"></textarea>
+
+        <div class="formActions">
+          <button type="submit">Submit Feedback</button>
+          <a class="button secondary" href="/">Cancel</a>
+        </div>
+      </form>
+      <p id="message"></p>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
